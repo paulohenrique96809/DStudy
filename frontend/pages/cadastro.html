@@ -8,6 +8,7 @@
     <!-- Estilos Globais e Específicos da Página -->
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/cadastro.css">
+    <link rel="stylesheet" href="../css/app.css">
 </head>
 <body>
 
@@ -55,30 +56,38 @@
          FORMULÁRIO
          ============================== -->
     <main class="cadastro-conteudo">
-        <form class="form-cadastro" id="form-cadastro" action="../pages/materias.html">
+        <form class="form-cadastro" id="form-cadastro">
 
             <!-- Nome -->
             <div class="grupo-campo">
                 <label for="nome">Nome:</label>
-                <input type="text" id="nome" name="nome" class="input-pixel" autocomplete="name">
+                <div class="input-wrapper">
+                    <input type="text" id="nome" name="nome" class="input-pixel" autocomplete="name">
+                </div>
             </div>
 
             <!-- E-mail -->
             <div class="grupo-campo">
                 <label for="email">E-mail:</label>
-                <input type="email" id="email" name="email" class="input-pixel" autocomplete="email">
+                <div class="input-wrapper">
+                    <input type="email" id="email" name="email" class="input-pixel" autocomplete="email">
+                </div>
             </div>
 
             <!-- Senha -->
             <div class="grupo-campo espaco-extra">
                 <label for="senha">Senha:</label>
-                <input type="password" id="senha" name="senha" class="input-pixel" autocomplete="new-password">
+                <div class="input-wrapper">
+                    <input type="password" id="senha" name="senha" class="input-pixel" autocomplete="new-password">
+                </div>
             </div>
 
             <!-- Confirmar Senha -->
             <div class="grupo-campo">
                 <label for="confirmar-senha">Confirmar senha:</label>
-                <input type="password" id="confirmar-senha" name="confirmar-senha" class="input-pixel" autocomplete="new-password">
+                <div class="input-wrapper">
+                    <input type="password" id="confirmar-senha" name="confirmar-senha" class="input-pixel" autocomplete="new-password">
+                </div>
             </div>
 
             <div id="cadastro-erro" class="erro-msg" hidden></div>
@@ -89,9 +98,10 @@
                 Confirmar
             </button>
 
-            <p class="trocar-tela">
-                Já tem conta? <a href="login.html">Faça login</a>
-            </p>
+            <!-- Ir para o login -->
+            <a href="login.html" class="btn btn-roxo btn-secundario" id="btn-ir-login">
+                Fazer login
+            </a>
 
         </form>
     </main>

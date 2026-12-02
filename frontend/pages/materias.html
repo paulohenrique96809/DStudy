@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/materias.css">
     <link rel="stylesheet" href="../css/menu.css">
+    <link rel="stylesheet" href="../css/app.css">
     
 </head>
 <body>
@@ -46,7 +47,7 @@
             <span class="texto-boas-vindas">Bem vindo ao DStudy!</span>
         </div>
 
-        <a href="../pages/perfil.html" class="btn-perfil" aria-label="Perfil">
+        <a href="#" class="btn-perfil" id="btn-perfil" aria-label="Perfil"> <!-- perfil.html ainda não existe -->
             <img src="../assets/img/perfil.png" alt="Perfil">
         </a>
     </header>
@@ -56,11 +57,10 @@
 
         <!-- Destaque da Matéria e Barra de Progresso -->
         <section class="destaque-materia">
-            <h2 class="titulo-materia" id="titulo-materia-destaque" data-materia="logica">Lógica e Linguagem de Programação</h2>
-            
-            <!-- BARRA DE PROGRESSO PREPARADA PARA O PAULO -->
+            <h2 class="titulo-materia" id="titulo-materia-destaque">Escolha uma matéria</h2>
+
+            <!-- materias.js deixa a classe 'ativo' só no GIF do nível da matéria em destaque -->
             <div class="barra-progresso-container" id="barra-progresso">
-                <!-- O Paulo vai adicionar/remover a classe 'ativo' via JS para mostrar o GIF correto -->
                 <img src="../assets/img/evolucao01.gif" alt="Progresso" class="gif-progresso ativo" data-nivel="1">
                 <img src="../assets/img/evolucao02.gif" alt="Progresso" class="gif-progresso" data-nivel="2">
                 <img src="../assets/img/evolucao03.gif" alt="Progresso" class="gif-progresso" data-nivel="3">
@@ -68,7 +68,7 @@
             </div>
         </section>
 
-              <!-- Painéis de Matérias -->
+        <!-- Painéis de Matérias: materias.js monta os botões (<a class="btn-materia">) a partir da API -->
         <section class="paineis-materias">
 
             <!-- SEGUNDO ANO -->
@@ -106,19 +106,19 @@
 
         <ul class="menu-lista">
             <li>
-                <a href="../pages/materias.html" class="menu-item" id="menu-study">
+                <a href="materias.html" class="menu-item" id="menu-study">
                     <img src="../assets/img/iconlivros.png" alt="" class="menu-icone">
                     <span class="menu-texto">STUDY</span>
                 </a>
             </li>
             <li>
-                <a href="../pages/sobre.html" class="menu-item" id="menu-sobre">
+                <a href="sobre.html" class="menu-item" id="menu-sobre">
                     <img src="../assets/img/iconsobre.png" alt="" class="menu-icone">
                     <span class="menu-texto">SOBRE</span>
                 </a>
             </li>
             <li>
-                <a href="../pages/apoio.html" class="menu-item" id="menu-apoio">
+                <a href="apoio.html" class="menu-item" id="menu-apoio">
                     <img src="../assets/img/iconcoracao.png" alt="" class="menu-icone">
                     <span class="menu-texto">APOIO</span>
                 </a>
@@ -136,7 +136,7 @@
     <!-- Camada transparente: fecha o menu ao clicar fora dele -->
     <div class="menu-fundo" id="menu-fundo"></div>
 
-     <script type="module" src="../js/pages/materias.js"></script>
+    <script type="module" src="../js/pages/materias.js"></script>
 
 </body>
 </html>

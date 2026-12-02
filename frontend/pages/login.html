@@ -8,6 +8,7 @@
     <!-- Estilos Globais e Específicos da Página -->
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/app.css">
 </head>
 <body>
 
@@ -53,27 +54,34 @@
          ============================== -->
     <main class="login-conteudo">
 
-        <form class="form-login" id="form-login" action="../pages/materias.html">
+        <form class="form-login" id="form-login">
             <!-- E-mail -->
             <div class="grupo-campo">
                 <label for="email">E-mail:</label>
-                <input type="email" id="email" name="email" class="input-pixel" autocomplete="username">
+                <div class="input-wrapper">
+                    <input type="email" id="email" name="email" class="input-pixel" autocomplete="username">
+                </div>
             </div>
 
             <!-- Senha -->
             <div class="grupo-campo">
                 <label for="senha">Senha:</label>
-                <input type="password" id="senha" name="senha" class="input-pixel" autocomplete="current-password">
+                <div class="input-wrapper">
+                    <input type="password" id="senha" name="senha" class="input-pixel" autocomplete="current-password">
+                </div>
             </div>
+
+            <div id="login-erro" class="erro-msg" hidden></div>
 
             <!-- Botão -->
             <button type="submit" class="btn btn-rosa" id="btn-confirmar">
                 Confirmar
             </button>
 
-             <p class="trocar-tela">
-                Não tem conta? <a href="cadastro.html">Cadastre-se</a>
-            </p>
+            <!-- Ir para o cadastro -->
+            <a href="cadastro.html" class="btn btn-roxo btn-secundario" id="btn-ir-cadastro">
+                Cadastre-se
+            </a>
 
         </form>
     </main>

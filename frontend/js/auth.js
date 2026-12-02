@@ -35,7 +35,33 @@ export class Auth {
      * Verifica se o usuário está logado
      */
     estaLogado() {
-        return !!this.getToken();
+        const token = this.getToken();
+        if (!token || token === 'undefined' || token === 'null') {
+            if (token) this.logout(); // lixo no storage
+            return false;
+        }
+
+        // O Flask expira o token (15 min por padrão). Token vencido = deslogado:
+        // limpa agora, em vez de descobrir pelo 401 da API depois de trocar de página.
+        if (this.tokenExpirado(token)) {
+            this.logout();
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Lê o "exp" do JWT só para saber se já venceu (a assinatura é conferida pelo back-end).
+     * Se não der para ler, considera válido e deixa o back-end decidir.
+     */
+    tokenExpirado(token) {
+        try {
+            const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+            const payload = JSON.parse(atob(base64));
+            return typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now();
+        } catch {
+            return false;
+        }
     }
 
     /**
@@ -58,16 +84,6 @@ export const auth = new Auth();
  */
 export function exigirLogin(destino = 'login.html') {
     if (auth.estaLogado()) return true;
-    window.location.replace(destino);
-    return false;
-}
-
-/**
- * Páginas públicas (home, login, cadastro): quem já está logado vai direto às matérias.
- * Devolve true se a página pode seguir; false se está redirecionando.
- */
-export function redirecionarSeLogado(destino = 'materias.html') {
-    if (!auth.estaLogado()) return true;
     window.location.replace(destino);
     return false;
 }

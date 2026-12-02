@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DStudy</title>
+
+    <!-- Sem JS: segue para a home -->
+    <noscript><meta http-equiv="refresh" content="0; url=pages/home.html"></noscript>
+
+    <style>
+        @font-face { font-family: 'PearSoda'; src: url('fonts/PearSoda.ttf') format('truetype'); }
+        body {
+            margin: 0; min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+            background: #1A1234; color: #FFF8F0;
+            font-family: 'PearSoda', monospace;
+        }
+        h1 { margin: 0; font-weight: normal; font-size: 64px; }
+        p  { margin: 0; font-size: 22px; }
+        a  { color: #FF4D94; }
+    </style>
+</head>
+<body>
+    <h1>DStudy</h1>
+    <p>Carregando...</p>
+    <p><a id="entrar" href="pages/home.html">Se não abrir sozinho, clique aqui</a></p>
+
+    <!-- Script comum (sem módulos): funciona mesmo que o caminho dos JS esteja errado.
+         Quem tem sessão vai para as matérias (se o token já venceu, a própria página de
+         matérias manda para o login); os demais vão para a home. -->
+    <script>
+        (function () {
+            var pasta = location.pathname.indexOf('/pages/') !== -1 ? '' : 'pages/';
+            var token = null;
+            try { token = localStorage.getItem('dstudy_token'); } catch (e) {}
+            var destino = pasta + (token && token !== 'undefined' ? 'materias.html' : 'home.html');
+            document.getElementById('entrar').href = destino;
+            location.replace(destino);
+        })();
+    </script>
+</body>
+</html>

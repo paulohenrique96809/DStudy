@@ -1,6 +1,5 @@
 // frontend/js/pages/cadastro.js
 import { post } from '../api.js';
-import { redirecionarSeLogado } from '../auth.js';
 import { ligarLogo, mostrar, esconder } from '../ui.js';
 
 function iniciar() {
@@ -45,4 +44,4 @@ function iniciar() {
     });
 }
 
-if (redirecionarSeLogado()) iniciar();
+iniciar();

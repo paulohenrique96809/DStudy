@@ -8,6 +8,36 @@
 /* O atributo [hidden] precisa vencer os "display: flex" dos CSS das páginas */
 [hidden] { display: none !important; }
 
+/* ---------- Autofill: a bolha fica no wrapper, não no input ----------
+   Quando o navegador preenche sozinho, ele pinta o PRÓPRIO <input> (cor de fundo e
+   sem background-image), e a bolha desenhada no input some. Por isso a imagem da
+   bolha fica na div .input-wrapper e o input fica transparente por cima dela.
+   Os seletores de autofill abaixo anulam o box-shadow opaco do login.css/cadastro.css
+   e seguram a cor de fundo do navegador com a transição longa. */
+.input-wrapper {
+    width: 100%;
+    background-image: url('../assets/img/caixabolha.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    image-rendering: pixelated;
+}
+.input-wrapper .input-pixel {
+    display: block; /* sem a folga de baseline embaixo do input */
+    background: transparent;
+}
+.input-wrapper .input-pixel:-webkit-autofill,
+.input-wrapper .input-pixel:-webkit-autofill:hover,
+.input-wrapper .input-pixel:-webkit-autofill:focus,
+.input-wrapper .input-pixel:-webkit-autofill:active,
+.input-wrapper .input-pixel:autofill {
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    -webkit-text-fill-color: #FFF8F0 !important;
+    caret-color: #FFF8F0;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
 /* ---------- Login e Cadastro ---------- */
 .erro-msg {
     box-sizing: border-box;
@@ -26,15 +56,9 @@
     color: #d7ffe8;
 }
 
-.trocar-tela {
-    margin: calc(20 * var(--u)) 0 0;
-    text-align: center;
-    font-family: 'PearSoda', monospace;
-    font-size: calc(28 * var(--u));
-    color: #FFF8F0;
-}
-.trocar-tela a { color: #FF4D94; text-decoration: none; }
-.trocar-tela a:hover { text-decoration: underline; }
+/* Botão de apoio (ir para cadastro / ir para login): usa o .btn da página + imagem roxa */
+.btn-roxo { background-image: url('../assets/img/botaoroxo.png'); }
+.btn-secundario { margin-top: calc(20 * var(--u)); }
 
 /* ---------- Matérias ---------- */
 #btn-logout {
@@ -45,7 +69,7 @@
     height: calc(64 * var(--u));
     margin: calc(70 * var(--u)) auto 0;
     padding: 0;
-    background: url('../assets/img/botaoroxo.png') center / 100% 100% no-repeat;
+    background: url('../assets/img/botaorosa.png') center / 100% 100% no-repeat;
     image-rendering: pixelated;
     border: none;
     cursor: pointer;
@@ -80,6 +104,49 @@
 }
 .feedback-resposta.acerto { color: #FFD971; }
 .feedback-resposta.erro   { color: #FF4D94; }
+
+/* Dica de atalhos de teclado (teclas desenhadas como botões pixel art) */
+.dica-atalhos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(6 * var(--u));
+    margin: calc(12 * var(--u)) 0 0;
+    font-family: 'PearSoda', monospace;
+    font-size: calc(20 * var(--u));
+    line-height: 1;
+    color: #b8a4d4;
+}
+.dica-atalhos kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: calc(28 * var(--u));
+    height: calc(28 * var(--u));
+    padding: 0 calc(8 * var(--u));
+    font-family: inherit;
+    font-size: calc(20 * var(--u));
+    color: #FFF8F0;
+    background: #4B3B72;
+    border: calc(2 * var(--u)) solid #b8a4d4;
+    box-shadow: 0 calc(3 * var(--u)) 0 #0d081c;
+    transition: transform 0.06s ease, background 0.06s ease;
+}
+/* Acende quando a tecla é apertada */
+.dica-atalhos kbd.pressionada {
+    background: #FF4D94;
+    border-color: #FFF8F0;
+    transform: translateY(calc(2 * var(--u)));
+    box-shadow: 0 calc(1 * var(--u)) 0 #0d081c;
+}
+.dica-atalhos .dica-texto { margin: 0 calc(4 * var(--u)); }
+
+/* Celular/tablet sem teclado: a dica não faz sentido */
+@media (hover: none) and (pointer: coarse) {
+    .dica-atalhos { display: none; }
+}
 
 /* Mensagens da sessão (carregando, rodada concluída, parabéns...) */
 #estudo-container {

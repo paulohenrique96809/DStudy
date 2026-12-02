@@ -31,6 +31,7 @@ def listar_flashcards_por_materia(materia_id):
     progresso_por_flashcard = {p.flashcard_id: p for p in progressos}
 
     disponiveis = []
+    em_espera = []  # ainda não dominados, mas com o intervalo da repetição espaçada pendente
     for f in flashcards:
         progresso = progresso_por_flashcard.get(f.id)
 
@@ -42,9 +43,17 @@ def listar_flashcards_por_materia(materia_id):
             continue
 
         if progresso.flashcards_restantes > 0:
+            em_espera.append((progresso.flashcards_restantes, f))
             continue
 
         disponiveis.append(f)
+
+    # Se nada está "vencido" mas ainda há cards a dominar, libera os que faltam menos para
+    # vencer. Sem isso, os últimos cards da matéria nunca voltam: o contador
+    # flashcards_restantes só diminui quando o aluno responde OUTROS cards, e não há outros.
+    if not disponiveis and em_espera:
+        menor = min(restantes for restantes, _ in em_espera)
+        disponiveis = [f for restantes, f in em_espera if restantes == menor]
 
     resultado = [
         {

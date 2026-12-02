@@ -9,13 +9,24 @@ export function ligarLogo(destino) {
     topo.addEventListener('click', () => { window.location.href = destino; });
 }
 
-/** Mostra uma mensagem num elemento (usa o atributo [hidden]) */
+/**
+ * Mostra/esconde um elemento. Usa o atributo [hidden] E o style inline, porque os CSS
+ * das páginas definem "display: flex" em vários elementos e isso vence o [hidden]
+ * (sem o inline, o card continuaria na tela).
+ */
+export function setVisivel(el, visivel) {
+    if (!el) return;
+    el.hidden = !visivel;
+    el.style.display = visivel ? '' : 'none';
+}
+
+/** Mostra uma mensagem num elemento */
 export function mostrar(el, texto) {
     if (!el) return;
     el.textContent = texto;
-    el.hidden = false;
+    setVisivel(el, true);
 }
 
 export function esconder(el) {
-    if (el) el.hidden = true;
+    setVisivel(el, false);
 }

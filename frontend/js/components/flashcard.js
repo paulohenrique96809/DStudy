@@ -1,5 +1,7 @@
 // frontend/js/components/flashcard.js
 
+import { setVisivel } from '../ui.js';
+
 /**
  * FLASHCARD - Componente visual (design da Yasmin, página flashcards.html)
  *
@@ -26,6 +28,7 @@ export class FlashcardComponent {
     get _alternativas() { return document.getElementById('alternativas'); }
     get _btnProxima()   { return document.getElementById('btn-proxima'); }
     get _feedback()     { return document.getElementById('feedback-resposta'); }
+    get _dica()         { return document.getElementById('dica-atalhos'); }
 
     /** As partes do card que aparecem/somem juntas */
     get _partes() {
@@ -33,6 +36,7 @@ export class FlashcardComponent {
             document.querySelector('.cartao-pergunta'),
             document.getElementById('contador'),
             this._alternativas,
+            this._dica,
             this._feedback,
             this._btnProxima
         ].filter(Boolean);
@@ -62,16 +66,19 @@ export class FlashcardComponent {
             if (!this.flashcard || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
 
             const letras = { '1': 'a', '2': 'b', '3': 'c', '4': 'd', a: 'a', b: 'b', c: 'c', d: 'd' };
-            const letra = letras[e.key.toLowerCase()];
+            const tecla = e.key === ' ' ? 'espaco' : e.key.toLowerCase();
+            const letra = letras[tecla];
 
             if (!this.respondida && letra) {
                 e.preventDefault();
+                this._pressionar(tecla);
                 this._escolher(letra);
                 return;
             }
 
             if (this.respondida && (e.key === 'Enter' || e.key === ' ') && this._proximaVisivel()) {
                 e.preventDefault();
+                this._pressionar(tecla === 'espaco' ? 'espaco' : 'enter');
                 this._proximo();
             }
         });
@@ -103,7 +110,7 @@ export class FlashcardComponent {
         const porLetra = Object.fromEntries(alternativas.map(a => [a.letra, a.texto]));
         this._botoes().forEach(btn => {
             const texto = porLetra[this._letra(btn)];
-            btn.hidden = texto === undefined;
+            setVisivel(btn, texto !== undefined);
             btn.querySelector('.alt-texto').textContent = texto ?? '';
             btn.classList.remove('selecionada', 'correta', 'errada');
         });
@@ -111,11 +118,14 @@ export class FlashcardComponent {
         this._alternativas.classList.remove('respondida');
         this._mostrarFeedback('', '');
 
+        this.ultimoCard = opcoes.atual >= opcoes.total;
+        this._mostrarDica('responder', alternativas.map(a => a.letra));
+
         const btnProxima = this._btnProxima;
         btnProxima.classList.remove('visivel');
-        btnProxima.textContent = opcoes.atual < opcoes.total ? 'Próximo' : 'Finalizar';
+        btnProxima.textContent = this.ultimoCard ? 'Finalizar' : 'Próximo';
 
-        this._partes.forEach(el => { el.hidden = false; });
+        this._partes.forEach(el => setVisivel(el, true));
         return true;
     }
 
@@ -168,6 +178,8 @@ export class FlashcardComponent {
         else if (info.sequencia > 0) mensagem += ` Sequência: ${info.sequencia}/3`;
         this._mostrarFeedback(mensagem, acertou ? 'acerto' : 'erro');
 
+        this._mostrarDica('avancar');
+
         const btnProxima = this._btnProxima;
         btnProxima.classList.add('visivel');
         btnProxima.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -180,6 +192,59 @@ export class FlashcardComponent {
         this._alternativas?.classList.remove('respondida');
         this._botoes().forEach(b => b.classList.remove('selecionada'));
         this._mostrarFeedback(mensagem, 'erro');
+        this._mostrarDica('responder', this._botoes().filter(b => !b.hidden).map(b => this._letra(b)));
+    }
+
+    // ---------- dica de atalhos de teclado ----------
+
+    /**
+     * Mostra a instrução da etapa atual:
+     *   'responder' -> "Responda com [A] [B] [C] [D] ou [1] [2] [3] [4]"
+     *   'avancar'   -> "Avance com [Enter] ou [Espaço]"
+     */
+    _mostrarDica(etapa, letras = []) {
+        const dica = this._dica;
+        if (!dica) return;
+        dica.replaceChildren();
+
+        const texto = (t) => {
+            const s = document.createElement('span');
+            s.className = 'dica-texto';
+            s.textContent = t;
+            return s;
+        };
+        const tecla = (rotulo, id) => {
+            const k = document.createElement('kbd');
+            k.textContent = rotulo;
+            k.dataset.tecla = id;
+            return k;
+        };
+
+        const partes = [];
+        if (etapa === 'responder') {
+            partes.push(texto('Responda com'));
+            letras.forEach(l => partes.push(tecla(l.toUpperCase(), l)));
+            partes.push(texto('ou'));
+            letras.forEach((l, i) => partes.push(tecla(String(i + 1), String(i + 1))));
+        } else {
+            partes.push(
+                texto(this.ultimoCard ? 'Finalize com' : 'Avance com'),
+                tecla('Enter', 'enter'),
+                texto('ou'),
+                tecla('Espaço', 'espaco')
+            );
+        }
+
+        // Espaços de verdade entre as partes: o layout (flex) ignora, mas o leitor de tela lê certo
+        dica.append(...partes.flatMap((parte, i) => (i === 0 ? [parte] : [' ', parte])));
+    }
+
+    /** Acende por um instante a tecla desenhada na dica */
+    _pressionar(id) {
+        const k = this._dica?.querySelector(`kbd[data-tecla="${id}"]`);
+        if (!k) return;
+        k.classList.add('pressionada');
+        setTimeout(() => k.classList.remove('pressionada'), 180);
     }
 
     _proximaVisivel() {
@@ -205,8 +270,9 @@ export class FlashcardComponent {
         this.respondida = false;
         this.respostaSelecionada = null;
         this.callbacks = { onResponder: null, onProximo: null };
-        this._partes.forEach(el => { el.hidden = true; });
+        this._partes.forEach(el => setVisivel(el, false));
         this._mostrarFeedback('', '');
+        this._dica?.replaceChildren();
     }
 }
 

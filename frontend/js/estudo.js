@@ -3,6 +3,10 @@
 
 import { get, post } from './api.js';
 import { flashcardComponent } from './components/flashcard.js';
+import { setVisivel } from './ui.js';
+
+// Tempo que a mensagem final fica na tela antes de voltar sozinho para as matérias
+const VOLTAR_AUTOMATICO_MS = 4000;
 
 export class Estudo {
     constructor() {
@@ -12,6 +16,7 @@ export class Estudo {
         this.indiceAtual = 0;
         this.estaRespondendo = false;
         this.container = document.getElementById('estudo-container'); // mensagens da sessão
+        this.timerVoltar = null;
     }
 
     // ==========================================
@@ -134,6 +139,7 @@ export class Estudo {
     // ==========================================
 
     _voltar() {
+        clearTimeout(this.timerVoltar);
         window.location.href = 'materias.html';
     }
 
@@ -151,17 +157,17 @@ export class Estudo {
         });
     }
 
+    /** Não há nada para estudar agora, mas a matéria ainda não foi dominada */
     mostrarEmEspera(dominados, total) {
         this._mostrarCaixa({
-            titulo: 'Rodada concluída!',
+            titulo: 'Sessão concluída!',
             linhas: [
                 `Você dominou ${dominados} de ${total} flashcards.`,
-                'Os que faltam voltam a aparecer em breve.'
+                'Os que faltam voltam a aparecer mais tarde.',
+                'Voltando para as matérias...'
             ],
-            botoes: [
-                { texto: 'Tentar de novo', aoClicar: () => this.iniciar(this.materia) },
-                { texto: 'Voltar', aoClicar: () => this._voltar() }
-            ]
+            botoes: [{ texto: 'Voltar agora', aoClicar: () => this._voltar() }],
+            voltarAutomatico: true
         });
     }
 
@@ -169,8 +175,9 @@ export class Estudo {
         console.log('🏆 [ESTUDO] Matéria 100% dominada!');
         this._mostrarCaixa({
             titulo: 'Parabéns!',
-            linhas: ['Você dominou todos os flashcards desta matéria!'],
-            botoes: [{ texto: 'Voltar', aoClicar: () => this._voltar() }]
+            linhas: ['Você dominou todos os flashcards desta matéria!', 'Voltando para as matérias...'],
+            botoes: [{ texto: 'Voltar agora', aoClicar: () => this._voltar() }],
+            voltarAutomatico: true
         });
     }
 
@@ -180,6 +187,7 @@ export class Estudo {
 
     /** Zera a sessão e esconde card e mensagens */
     limpar() {
+        clearTimeout(this.timerVoltar);
         flashcardComponent.limpar();
         this.flashcards = [];
         this.flashcardAtual = null;
@@ -198,7 +206,7 @@ export class Estudo {
             p.textContent = texto;
             this.container.appendChild(p);
         }
-        this.container.hidden = !texto;
+        setVisivel(this.container, !!texto);
     }
 
     mostrarLoading() {
@@ -208,10 +216,11 @@ export class Estudo {
     _esconderMensagens() {
         if (!this.container) return;
         this.container.innerHTML = '';
-        this.container.hidden = true;
+        setVisivel(this.container, false);
     }
 
-    _mostrarCaixa({ titulo, linhas = [], botoes = [] }) {
+    _mostrarCaixa({ titulo, linhas = [], botoes = [], voltarAutomatico = false }) {
+        clearTimeout(this.timerVoltar);
         flashcardComponent.limpar();
         if (!this.container) return;
 
@@ -241,7 +250,11 @@ export class Estudo {
         });
         this.container.appendChild(area);
 
-        this.container.hidden = false;
+        setVisivel(this.container, true);
+
+        if (voltarAutomatico) {
+            this.timerVoltar = setTimeout(() => this._voltar(), VOLTAR_AUTOMATICO_MS);
+        }
     }
 }
 

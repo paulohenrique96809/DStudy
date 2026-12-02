@@ -7,6 +7,7 @@
 
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/flashcards.css">
+    <link rel="stylesheet" href="../css/app.css">
 </head>
 <body>
 
@@ -56,17 +57,20 @@
          ============================== -->
     <main class="flashcards-conteudo">
 
+        <!-- Mensagens da sessão (carregando, rodada concluída...). O estudo.js controla. -->
+        <div id="estudo-container" hidden></div>
+
         <!-- Caixa da pergunta -->
-        <section class="cartao-pergunta">
+        <section class="cartao-pergunta" hidden>
             <span class="tag-materia" id="tag-materia">Redes e Segurança</span>
             <h1 class="pergunta" id="pergunta">Qual é a função da criptografia na segurança da informação?</h1>
         </section>
 
         <!-- Contador -->
-        <p class="contador" id="contador">Card X de XX</p>
+        <p class="contador" id="contador" hidden>Card X de XX</p>
 
         <!-- Alternativas (o Paulo preenche o texto e aplica as classes de estado) -->
-        <div class="alternativas" id="alternativas" role="group" aria-label="Alternativas">
+        <div class="alternativas" id="alternativas" role="group" aria-label="Alternativas" hidden>
             <button type="button" class="alternativa" data-letra="A">
                 <span class="alt-letra">A)</span>
                 <span class="alt-texto">Transformar os dados em um formato ilegível para quem não tem a chave</span>
@@ -85,8 +89,14 @@
             </button>
         </div>
 
-        <!-- Próximo: escondido até o Paulo aplicar a classe "visivel" -->
-        <button type="button" class="btn-proxima" id="btn-proxima">Próximo</button>
+        <!-- Dica de teclado: o flashcard.js troca o texto conforme a etapa (responder / avançar) -->
+        <p class="dica-atalhos" id="dica-atalhos" aria-label="Atalhos de teclado" hidden></p>
+
+        <!-- Resultado da resposta (Acertou! / Errou! + sequência) -->
+        <p class="feedback-resposta" id="feedback-resposta" role="status" aria-live="polite" hidden></p>
+
+        <!-- Próximo: escondido até o flashcard.js aplicar a classe "visivel" -->
+        <button type="button" class="btn-proxima" id="btn-proxima" hidden>Próximo</button>
 
     </main>
 
