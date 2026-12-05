@@ -195,3 +195,82 @@
 }
 .btn-estudo:hover  { filter: brightness(1.1); }
 .btn-estudo:active { transform: translateY(4px); }
+
+/* ============================================================
+   SETA DE BOLHAS (botão "voltar" das páginas Apoio e Sobre)
+   Cada bolha é uma <img> posicionada por --x/--y (centro) e --s (tamanho),
+   em u dentro de uma caixa 300x140; --k reduz o conjunto todo.
+   ============================================================ */
+.seta-bolhas {
+    --k: 0.8;
+    position: relative;
+    display: block;
+    width: calc(300 * var(--k) * var(--u));
+    height: calc(140 * var(--k) * var(--u));
+    margin: calc(30 * var(--u)) auto 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.seta-bolhas img {
+    position: absolute;
+    left: calc(var(--x) * var(--k) * var(--u));
+    top: calc(var(--y) * var(--k) * var(--u));
+    width: calc(var(--s) * var(--k) * var(--u));
+    height: auto;
+    translate: -50% -50%;
+    image-rendering: pixelated;
+    animation: bolhas-flutuar 3s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.35s);
+    transition: left 0.25s ease, width 0.25s ease;
+}
+
+@keyframes bolhas-flutuar {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(calc(-6 * var(--u))); }
+}
+
+/* Ao passar o mouse (ou focar com o teclado) a seta "puxa" para a esquerda */
+.seta-bolhas:hover img,
+.seta-bolhas:focus-visible img {
+    left: calc((var(--x) - 12) * var(--k) * var(--u));
+    width: calc((var(--s) + 6) * var(--k) * var(--u));
+}
+
+.seta-bolhas:focus-visible {
+    outline: 3px solid #FFD971;
+    outline-offset: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seta-bolhas img { animation: none; transition: none; }
+}
+
+/* ============================================================
+   AVISO FLUTUANTE ("Em desenvolvimento"), criado por ui.js -> avisar()
+   ============================================================ */
+.aviso-flutuante {
+    position: fixed;
+    left: 50%;
+    bottom: calc(60 * var(--u, 1px));
+    transform: translate(-50%, calc(20 * var(--u, 1px)));
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    box-sizing: border-box;
+    max-width: calc(100vw - 40px);
+    padding: calc(18 * var(--u, 1px)) calc(40 * var(--u, 1px));
+    background: #611E4A;
+    border: calc(4 * var(--u, 1px)) solid #FF4D94;
+    box-shadow: 0 calc(6 * var(--u, 1px)) 0 rgba(0, 0, 0, 0.35);
+    color: #FFF8F0;
+    font-family: 'PearSoda', monospace;
+    font-size: calc(32 * var(--u, 1px));
+    line-height: 1.2;
+    text-align: center;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.aviso-flutuante.visivel {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}

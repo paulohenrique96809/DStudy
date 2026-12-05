@@ -31,7 +31,8 @@ export class Estudo {
         this.mostrarLoading();
 
         try {
-            const resposta = await get(`/materias/${materia.id}/flashcards`);
+            // ?embaralhar=1: pede as alternativas em ordem sorteada (o flashcard.js sabe lidar com ela)
+            const resposta = await get(`/materias/${materia.id}/flashcards?embaralhar=1`);
             this.flashcards = Array.isArray(resposta) ? resposta.filter(f => f && f.pergunta) : [];
 
             if (this.flashcards.length === 0) {
@@ -61,7 +62,7 @@ export class Estudo {
             materia: this.materia.nome,
             atual: this.indiceAtual + 1,
             total: this.flashcards.length,
-            onResponder: (letra) => this.responder(letra),
+            onResponder: (letra, texto) => this.responder(letra, texto),
             onProximo: () => this.proximo()
         });
 
@@ -73,7 +74,7 @@ export class Estudo {
         this._esconderMensagens();
     }
 
-    async responder(letraEscolhida) {
+    async responder(letraEscolhida, textoEscolhido) {
         if (this.estaRespondendo || !this.flashcardAtual) return;
         this.estaRespondendo = true;
 
@@ -81,12 +82,15 @@ export class Estudo {
             // O usuário vem do token JWT; o back-end decide acerto, domínio e fila
             const resultado = await post('/responder', {
                 flashcard_id: this.flashcardAtual.id,
-                resposta: letraEscolhida
+                resposta: letraEscolhida,
+                resposta_texto: textoEscolhido // o back-end confere por este (independe da ordem)
             });
 
             flashcardComponent.mostrarResultado(resultado.acertou, {
                 correta: resultado.correta || null,
+                corretaTexto: resultado.correta_texto || null,
                 dominado: resultado.dominado,
+                revisao: resultado.revisao,
                 sequencia: resultado.acertos_consecutivos
             });
 

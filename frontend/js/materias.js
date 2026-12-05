@@ -113,7 +113,8 @@ export class Materias {
         const p = progresso.getProgressoParaCard(materia.id);
         const nome = this._escape(materia.nome);
         const rotulo = ROTULOS[materia.nome] || nome.toUpperCase();
-        const dica = `${p.dominados || 0}/${p.total || 0} flashcards`;
+        const revisar = p.para_revisar ? ` • ${p.para_revisar} para revisar` : '';
+        const dica = `${p.dominados || 0}/${p.total || 0} flashcards${revisar}`;
 
         return `
             <a href="flashcards.html?materia=${materia.id}" class="btn-materia" data-id="${materia.id}" data-titulo="${nome}" title="${dica}">

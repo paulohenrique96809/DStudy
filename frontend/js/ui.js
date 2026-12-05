@@ -30,3 +30,36 @@ export function mostrar(el, texto) {
 export function esconder(el) {
     setVisivel(el, false);
 }
+
+let timerAviso = null;
+
+/**
+ * Aviso visual temporário (ex.: botões de funcionalidades ainda não prontas).
+ * Se o app.css não estiver carregado (aviso sem estilo), cai para o alerta do navegador.
+ */
+export function avisar(texto = 'Em desenvolvimento', duracaoMs = 2200) {
+    let el = document.getElementById('aviso-flutuante');
+
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'aviso-flutuante';
+        el.className = 'aviso-flutuante';
+        el.setAttribute('role', 'status');
+        el.setAttribute('aria-live', 'polite');
+        document.body.appendChild(el);
+    }
+
+    if (getComputedStyle(el).position !== 'fixed') {
+        el.remove();
+        window.alert(texto);
+        return;
+    }
+
+    el.textContent = texto;
+    el.classList.remove('visivel');
+    void el.offsetWidth; // reinicia a transição se for chamado várias vezes seguidas
+    el.classList.add('visivel');
+
+    clearTimeout(timerAviso);
+    timerAviso = setTimeout(() => el.classList.remove('visivel'), duracaoMs);
+}

@@ -1,0 +1,303 @@
+/* ============================================================
+   DSTUDY — PÁGINA SOBRE
+   --u = 1px do Figma (frame ~1434px), escala com a tela
+   ============================================================ */
+:root {
+    --u: clamp(0.84px, calc(100vw / 1434 * 0.9), 1.44px);
+}
+
+body {
+    position: relative; /* as bolhas e o rodapé se posicionam pela página inteira */
+}
+
+/* ---------- Bolhas (left em %, top em u: a página é longa e rola) ---------- */
+.bolhas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.bolha {
+    position: absolute;
+    height: auto;
+    opacity: 0.9;
+    image-rendering: pixelated;
+}
+
+.bolhapequena { width: calc(20 * var(--u)); }
+.bolhamedia   { width: calc(40 * var(--u)); }
+.bolhagrande  { width: calc(76 * var(--u)); }
+
+/* Pequenas */
+.bolha-1  { top: calc(170 * var(--u));  left: 7%;  }
+.bolha-2  { top: calc(720 * var(--u));  left: 92%; }
+.bolha-3  { top: calc(1480 * var(--u)); left: 10%; }
+.bolha-4  { top: calc(2600 * var(--u)); left: 88%; }
+.bolha-5  { top: calc(2830 * var(--u)); left: 12%; }
+.bolha-6  { top: calc(1990 * var(--u)); left: 4%;  }
+.bolha-7  { top: calc(2960 * var(--u)); left: 80%; }
+
+/* Médias */
+.bolha-8  { top: calc(240 * var(--u));  left: 88%; }
+.bolha-9  { top: calc(380 * var(--u));  left: 5%;  }
+.bolha-10 { top: calc(640 * var(--u));  left: 14%; }
+.bolha-11 { top: calc(1120 * var(--u)); left: 90%; }
+.bolha-12 { top: calc(2180 * var(--u)); left: 93%; }
+.bolha-13 { top: calc(1010 * var(--u)); left: 6%;  }
+
+/* Grandes */
+.bolha-14 { top: calc(95 * var(--u));   left: 78%; }
+.bolha-15 { top: calc(1710 * var(--u)); left: 85%; }
+.bolha-16 { top: calc(2420 * var(--u)); left: 8%;  }
+
+/* ============================================================
+   LOGO (mesmos valores do Cadastro, Login e Apoio)
+   ============================================================ */
+.topo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    z-index: 10;
+}
+
+.logo-icone {
+    position: absolute;
+    left: calc(50% - 129 * var(--u));
+    top: calc(1 * var(--u));
+    height: calc(93 * var(--u));
+    width: auto;
+    image-rendering: pixelated;
+}
+
+.logo-texto {
+    position: absolute;
+    left: calc(50% - 28 * var(--u));
+    top: calc(21 * var(--u));
+    font-family: 'PearSoda', monospace;
+    font-size: calc(60 * var(--u));
+    line-height: 1;
+    white-space: nowrap;
+    color: #FFF8F0;
+}
+
+/* ============================================================
+   CONTEÚDO
+   ============================================================ */
+.sobre-conteudo {
+    position: relative;
+    z-index: 5;
+    box-sizing: border-box;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: calc(234 * var(--u)) 20px calc(170 * var(--u)); /* embaixo: espaço do rodapé de areia */
+}
+
+/* ---------- Painel de texto (vinho liso, cantos em degrau) ---------- */
+.painel-sobre {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: calc(1021 * var(--u));
+    padding: calc(44 * var(--u)) calc(110 * var(--u)) calc(44 * var(--u)) calc(82 * var(--u));
+    background: #611E4A;
+    clip-path: polygon(
+        0 calc(12 * var(--u)), calc(12 * var(--u)) calc(12 * var(--u)), calc(12 * var(--u)) 0,
+        calc(100% - 12 * var(--u)) 0, calc(100% - 12 * var(--u)) calc(12 * var(--u)), 100% calc(12 * var(--u)),
+        100% calc(100% - 12 * var(--u)), calc(100% - 12 * var(--u)) calc(100% - 12 * var(--u)), calc(100% - 12 * var(--u)) 100%,
+        calc(12 * var(--u)) 100%, calc(12 * var(--u)) calc(100% - 12 * var(--u)), 0 calc(100% - 12 * var(--u))
+    );
+}
+
+.painel-sobre p {
+    margin: 0;
+    font-family: 'PearSoda', monospace;
+    font-size: calc(40 * var(--u));
+    line-height: calc(50 * var(--u));
+    color: #FFF8F0;
+}
+
+/* ---------- Seta para baixo ---------- */
+.seta-baixo {
+    display: block;
+    width: calc(110 * var(--u));
+    height: calc(126 * var(--u));
+    margin: calc(70 * var(--u)) 0 calc(70 * var(--u));
+}
+
+/* ---------- Logotipos (2x2) ----------
+   Os PNGs são quadrados, com a arte ocupando de 12,5% a 75% da altura:
+   a caixa 8:5 mostra só essa faixa (object-position 33,3%). */
+.logos-grade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, calc(375 * var(--u))));
+    justify-content: center;
+    gap: calc(47 * var(--u)) calc(35 * var(--u));
+    width: 100%;
+}
+
+.logos-grade img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    object-position: 50% 33.3%;
+    image-rendering: pixelated;
+}
+
+.legenda {
+    margin: calc(30 * var(--u)) 0 0;
+    max-width: 100%;
+    text-align: center;
+    font-family: 'PearSoda', monospace;
+    font-size: calc(26 * var(--u));
+    line-height: calc(36 * var(--u));
+    color: #FFF8F0;
+}
+
+/* ---------- Esboços ---------- */
+.esbocos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(34 * var(--u));
+    width: 100%;
+    margin-top: calc(120 * var(--u));
+}
+
+.esbocos img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.esboco-rosa   { width: calc(702 * var(--u)); }
+.esboco-linhas { width: calc(848 * var(--u)); }
+.esbocos .legenda { margin-top: calc(-4 * var(--u)); }
+
+/* ---------- Equipe ---------- */
+.equipe {
+    position: relative;
+    width: 100%;
+    margin-top: calc(120 * var(--u));
+}
+
+/* "Equipe:" fica no centro, na altura dos nomes de cima */
+.equipe-titulo {
+    position: absolute;
+    top: calc(52 * var(--u));
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    font-family: 'PearSoda', monospace;
+    font-weight: normal;
+    font-size: calc(30 * var(--u));
+    line-height: 1;
+    color: #FFF8F0;
+}
+
+.equipe-lista {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Cada membro tem 3 faixas: legenda de cima | avatar | legenda de baixo.
+   Os avatares ficam todos na mesma linha; os nomes alternam em zigue-zague. */
+.membro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: calc(226 * var(--u));
+    margin: 0;
+}
+
+.membro img {
+    display: block;
+    width: calc(128 * var(--u));   /* 32px de pixel art x 4 */
+    height: calc(128 * var(--u));
+    image-rendering: pixelated;
+}
+
+.membro figcaption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: max-content;
+    height: calc(92 * var(--u));
+    text-align: center;
+    font-family: 'PearSoda', monospace;
+    font-size: calc(24 * var(--u));
+    line-height: calc(32 * var(--u));
+    color: #FFF8F0;
+}
+
+.membro figcaption strong { font-weight: normal; font-size: calc(26 * var(--u)); }
+.membro-cima figcaption   { justify-content: flex-end; }
+.membro-baixo::before     { content: ""; display: block; height: calc(92 * var(--u)); }
+.membro-baixo figcaption  { justify-content: flex-start; padding-top: calc(10 * var(--u)); }
+
+/* ============================================================
+   RODAPÉ
+   ============================================================ */
+.rodape-areia {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.img-rodape {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ============================================================
+   ROLAGEM
+   ============================================================ */
+html, body {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: auto !important;
+    min-height: 100vh;
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+
+/* ---------- Tablet: mesma composição, escala maior ---------- */
+@media (max-width: 1024px) {
+    :root {
+        --u: calc(100vw / 1100 * 0.9);
+    }
+}
+
+/* ---------- Celular: equipe em 2 por linha ---------- */
+@media (max-width: 700px) {
+    :root {
+        --u: min(calc(100vw / 480 * 0.9), 0.9px);
+    }
+
+    .bolha { opacity: 0.5; }
+
+    .equipe-titulo {
+        position: static;
+        transform: none;
+        text-align: center;
+        margin-bottom: calc(30 * var(--u));
+    }
+
+    .equipe-lista {
+        flex-wrap: wrap;
+        row-gap: calc(40 * var(--u));
+    }
+}

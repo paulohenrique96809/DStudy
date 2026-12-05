@@ -1,9 +1,39 @@
-from flask import Blueprint, jsonify
+import random
+import re
+
+from flask import Blueprint, jsonify, request
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from models.flashcard import Flashcard
 from models.progresso import Progresso
 
 flashcards_bp = Blueprint("flashcards", __name__)
+
+LETRAS = ["a", "b", "c", "d"]
+
+# Alternativas cujo sentido depende da posição ("todas as anteriores", "nenhuma das
+# alternativas", "A e B"...) não entram no sorteio: ficam sempre no fim.
+DEPENDEM_DA_POSICAO = re.compile(
+    r"todas as|nenhuma d|ambas|alternativas? [a-d] e [a-d]", re.IGNORECASE
+)
+
+
+def embaralhar_alternativas(f):
+    """
+    Embaralha as alternativas SÓ na resposta da API (o banco não é alterado).
+
+    Devolve (textos, ordem): `textos` na ordem em que serão exibidas e `ordem` com a
+    letra ORIGINAL de cada posição. Ex.: ordem = ["c", "a", "d", "b"] -> a 1ª alternativa
+    exibida é a "c" do banco. O front envia essa letra original em /responder, então a
+    conferência com `correta` continua igual e nada precisa ser mudado lá.
+    """
+    pares = list(zip(LETRAS, [f.alt_a, f.alt_b, f.alt_c, f.alt_d]))
+    fixas = [p for p in pares if DEPENDEM_DA_POSICAO.search(p[1])]
+    moveis = [p for p in pares if p not in fixas]
+
+    random.shuffle(moveis)
+    pares = moveis + fixas
+
+    return [texto for _, texto in pares], [letra for letra, _ in pares]
 
 
 @flashcards_bp.route("/materias/<int:materia_id>/flashcards", methods=["GET"])
@@ -55,14 +85,22 @@ def listar_flashcards_por_materia(materia_id):
         menor = min(restantes for restantes, _ in em_espera)
         disponiveis = [f for restantes, f in em_espera if restantes == menor]
 
-    resultado = [
-        {
+    # O sorteio é opcional (?embaralhar=1). Um front antigo, que não sabe lidar com a ordem
+    # embaralhada, continua recebendo as alternativas na ordem do banco e nada quebra.
+    embaralhar = request.args.get("embaralhar") == "1"
+
+    resultado = []
+    for f in disponiveis:
+        if embaralhar:
+            alternativas, ordem = embaralhar_alternativas(f)
+        else:
+            alternativas, ordem = [f.alt_a, f.alt_b, f.alt_c, f.alt_d], list(LETRAS)
+        resultado.append({
             "id": f.id,
             "pergunta": f.pergunta,
-            "alternativas": [f.alt_a, f.alt_b, f.alt_c, f.alt_d],
+            "alternativas": alternativas,
+            "ordem": ordem,
             "dificuldade": f.dificuldade,
-        }
-        for f in disponiveis
-    ]
+        })
 
     return jsonify(resultado)

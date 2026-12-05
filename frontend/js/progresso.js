@@ -50,6 +50,7 @@ export class Progresso {
                     nome: materia.nome,
                     total: p.total_flashcards || 0, // Total real de flashcards da matéria
                     dominados: p.dominados || 0,    // Quantos o usuário dominou
+                    para_revisar: p.para_revisar || 0, // Dominados cuja revisão já venceu
                     percentual: p.percentual || 0
                 });
             }
@@ -135,6 +136,7 @@ export class Progresso {
         return { 
             total: p.total, 
             dominados: p.dominados, 
+            para_revisar: p.para_revisar || 0, 
             percentual: p.percentual 
         };
     }

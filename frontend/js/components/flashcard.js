@@ -10,7 +10,12 @@ import { setVisivel } from '../ui.js';
  *   .alternativas.respondida                        (trava novos cliques)
  *   .btn-proxima.visivel                            (mostra o "Próximo")
  *
- * Fluxo: clicou numa alternativa -> onResponder(letra) -> o estudo.js envia ao back-end
+ * Ordem embaralhada: o back-end embaralha as alternativas a cada abertura e manda "ordem"
+ * (a letra ORIGINAL de cada posição). Na tela as posições são sempre A, B, C, D, mas o que
+ * vai para o back-end (onResponder) e o que volta dele ("correta") são letras originais;
+ * o componente faz a tradução nos dois sentidos.
+ *
+ * Fluxo: clicou numa alternativa -> onResponder(letra original) -> o estudo.js envia ao back-end
  * e chama mostrarResultado() -> o aluno clica em "Próximo" -> onProximo().
  * Nenhuma regra de domínio aqui: só mostra o que o back-end devolveu.
  */
@@ -18,7 +23,8 @@ export class FlashcardComponent {
     constructor() {
         this.flashcard = null;
         this.respondida = false;
-        this.respostaSelecionada = null; // 'a' | 'b' | 'c' | 'd'
+        this.respostaSelecionada = null; // posição na tela: 'a' | 'b' | 'c' | 'd'
+        this.ordem = ['a', 'b', 'c', 'd']; // letra original de cada posição (vem do back-end)
         this.callbacks = { onResponder: null, onProximo: null };
 
         this._ligarEventos();
@@ -98,6 +104,7 @@ export class FlashcardComponent {
         this.flashcard = flashcard;
         this.respondida = false;
         this.respostaSelecionada = null;
+        this.ordem = this._extrairOrdem(flashcard, alternativas.length);
         this.callbacks = {
             onResponder: opcoes.onResponder || null,
             onProximo: opcoes.onProximo || null
@@ -105,7 +112,8 @@ export class FlashcardComponent {
 
         document.getElementById('tag-materia').textContent = opcoes.materia || '';
         document.getElementById('pergunta').textContent = flashcard.pergunta;
-        document.getElementById('contador').textContent = `Card ${opcoes.atual} de ${opcoes.total}`;
+        document.getElementById('contador').textContent =
+            `Card ${opcoes.atual} de ${opcoes.total}` + (flashcard.revisao ? ' • Revisão' : '');
 
         const porLetra = Object.fromEntries(alternativas.map(a => [a.letra, a.texto]));
         this._botoes().forEach(btn => {
@@ -142,6 +150,28 @@ export class FlashcardComponent {
             .map(l => ({ letra: l, texto: flashcard[`alt_${l}`] }));
     }
 
+    /**
+     * Letra original de cada posição. Sem "ordem" (ou se vier inválida) vale a ordem do banco.
+     * Ex.: ['c', 'a', 'd', 'b'] -> a alternativa exibida como A é a "c" do banco.
+     */
+    _extrairOrdem(flashcard, quantidade) {
+        const padrao = ['a', 'b', 'c', 'd'].slice(0, quantidade);
+        const ordem = Array.isArray(flashcard.ordem) ? flashcard.ordem.map(l => String(l).toLowerCase()) : null;
+
+        const valida = ordem
+            && ordem.length === quantidade
+            && ordem.every(l => /^[a-d]$/.test(l))
+            && new Set(ordem).size === quantidade;
+
+        return valida ? ordem : padrao;
+    }
+
+    /** Posição na tela ('a'..'d') da alternativa que tem esta letra original */
+    _posicaoDe(letraOriginal) {
+        const i = this.ordem.indexOf(letraOriginal);
+        return i >= 0 ? String.fromCharCode(97 + i) : null;
+    }
+
     _escolher(letra) {
         if (!this.flashcard || this.respondida) return;
         const btn = this._botoes().find(b => this._letra(b) === letra);
@@ -153,17 +183,32 @@ export class FlashcardComponent {
         btn.classList.add('selecionada');
         this._alternativas.classList.add('respondida');
 
-        if (this.callbacks.onResponder) this.callbacks.onResponder(letra);
+        // Para o back-end vão a letra ORIGINAL da alternativa e o TEXTO escolhido. A conferência
+        // é feita pelo texto (ele não muda, não importa a ordem em que as alternativas foram exibidas).
+        const letraOriginal = this.ordem[letra.charCodeAt(0) - 97] || letra;
+        const texto = btn.querySelector('.alt-texto').textContent;
+        if (this.callbacks.onResponder) this.callbacks.onResponder(letraOriginal, texto);
+    }
+
+    _normalizar(texto) {
+        return String(texto || '').replace(/\s+/g, ' ').trim().toLowerCase();
     }
 
     /**
      * Mostra o resultado devolvido pelo back-end.
      * @param {boolean} acertou
-     * @param {Object} info - { correta, dominado, sequencia }
+     * @param {Object} info - { correta, corretaTexto, dominado, revisao, sequencia }
      */
     mostrarResultado(acertou, info = {}) {
-        // Se o back-end não mandar a letra correta, só dá para marcar a escolhida
-        const correta = (info.correta || '').toLowerCase() || (acertou ? this.respostaSelecionada : null);
+        // 1º) pelo TEXTO da correta (não depende de ordem nenhuma); 2º) pela letra original
+        // convertida para a posição na tela; 3º) se o back-end não mandar nada, só a escolhida.
+        const textoCorreta = this._normalizar(info.corretaTexto);
+        const porTexto = textoCorreta
+            ? this._botoes().find(b => !b.hidden && this._normalizar(b.querySelector('.alt-texto').textContent) === textoCorreta)
+            : null;
+        const correta = (porTexto ? this._letra(porTexto) : null)
+            || this._posicaoDe((info.correta || '').toLowerCase())
+            || (acertou ? this.respostaSelecionada : null);
 
         this._botoes().forEach(btn => {
             const letra = this._letra(btn);
@@ -174,7 +219,8 @@ export class FlashcardComponent {
         });
 
         let mensagem = acertou ? 'Acertou!' : 'Errou!';
-        if (info.dominado) mensagem += ' Flashcard dominado!';
+        if (info.revisao) mensagem += acertou ? ' Revisão concluída.' : ' Esse card volta para o estudo.';
+        else if (info.dominado) mensagem += ' Flashcard dominado!';
         else if (info.sequencia > 0) mensagem += ` Sequência: ${info.sequencia}/3`;
         this._mostrarFeedback(mensagem, acertou ? 'acerto' : 'erro');
 

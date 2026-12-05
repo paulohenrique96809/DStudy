@@ -8,6 +8,11 @@ from database.connection import db
 progresso_bp = Blueprint("progresso", __name__)
 
 
+def _normaliza(texto):
+    """Compara textos de alternativas ignorando espaços repetidos e maiúsculas/minúsculas."""
+    return " ".join(str(texto).split()).casefold()
+
+
 @progresso_bp.route("/responder", methods=["POST"])
 @jwt_required()
 def responder():
@@ -16,15 +21,24 @@ def responder():
 
     flashcard_id = dados.get("flashcard_id")
     resposta = dados.get("resposta")
+    resposta_texto = dados.get("resposta_texto")
 
-    if not flashcard_id or not resposta:
+    if not flashcard_id or not (resposta or resposta_texto):
         return jsonify({"erro": "flashcard_id e resposta são obrigatórios."}), 400
 
     flashcard = Flashcard.query.get(flashcard_id)
     if not flashcard:
         return jsonify({"erro": "Flashcard não encontrado."}), 404
 
-    acertou = resposta.lower() == flashcard.correta.lower()
+    correta_texto = getattr(flashcard, f"alt_{flashcard.correta.lower()}")
+
+    if resposta_texto is not None:
+        # Confere pelo TEXTO da alternativa escolhida: o texto da resposta certa não muda,
+        # não importa em que ordem as alternativas foram exibidas ao aluno.
+        acertou = _normaliza(resposta_texto) == _normaliza(correta_texto)
+    else:
+        # Clientes antigos: conferem pela letra
+        acertou = resposta.lower() == flashcard.correta.lower()
 
     progresso = Progresso.query.filter_by(
         usuario_id=usuario_id,
@@ -76,6 +90,7 @@ def responder():
     return jsonify({
         "acertou": acertou,
         "correta": flashcard.correta,
+        "correta_texto": correta_texto,
         "dominado": progresso.dominado,
         "acertos_consecutivos": progresso.acertos_consecutivos,
         "flashcards_restantes": progresso.flashcards_restantes
