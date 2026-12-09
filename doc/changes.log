@@ -318,3 +318,87 @@
 	- Corrige o layout do flashcard (cartão 3D) para não cortar o conteúdo no verso.
 	- Esconde a barra de rolagem durante a animação de virar o cartão.
 	- Corrige o erro 'progresso.carregar is not a function'."
+
+22/10/2026 - Adição da autenticação JWT - BackEnd:
+	- Embaralhamento de respotas.
+	- Autenticação de JWT na app.py, progresso.py e app.py.
+
+26/10/2026 - Atualização e organização das changes.log da P01 até a P09.
+	- Aprofundamento e melhor entendimento dos registros feitos no arquivo changes.log como representação gráficas das pastas usando símbolos.
+
+31/10/2026 feat: finaliza tela de cadastro e fluxo de autenticação - P11
+	- Adiciona tela de cadastro no index.html com validações e feedback visual.
+	- Atualiza main.js para gerenciar a transição entre Login e Cadastro.
+	- Adiciona validação de senha (mínimo 6 caracteres) no Front-End.
+	- Adiciona estado de loading nos botões de Login e Cadastro.
+	- Implementa limpeza de formulário e mensagens ao trocar de tela.
+	- Corrige proteção do método esconderTodasAsTelas().
+	- Integração completa: cadastro -> login -> token JWT -> matérias.
+
+Pipeline: P11 ✅
+Próximo: P14 - Refinamento Visual (Briefing Yasmin) ou P15 - Testes Finais.
+
+17/11/2026 - Atualização do site provisório e dos dados de autenticação
+ 	- Reformulação do sistema e atualização visual com a adição de ícones e remoção de arquivos desnecessários.
+
+19/11/2026 - Inclusão de créditos à fonte personalizada usada no projeto.
+
+20/11/2026 - Unificação das páginas em um arquivo html só (index.html)
+	- Adição de imagens personalizadas, estilagem de páginas e design.
+	- Organização de pastas e assets.
+	- Consolidação do SPA, integra login/cadastro e logo global
+	- Home, login e cadastro agora vivem no index.html (SPA)
+	- Integração completa com a API Flask (cadastro e login via JWT)
+	- Adiciona botão de logout e validação de confirmação de senha
+	- Isola estilos de troca de tela (login/cadastro) e corrige links
+	- Adiciona logo fixa no topo (global) e corrige sobreposição das bolhas
+	- Ajusta layout dos cards de matérias para não sobrepor a logo
+
+Pipeline: P11 ✅
+Próximo: P12 - Gamificação do Front-End
+
+23/11/2026 - Resolve bugs de progresso, autofill e prepara layout de matérias
+	- Front-end:
+  	- Resolve sumiço da bolha no autofill (adiciona input-wrapper e 	autocomplete='off')
+  	- Consolida tela de matérias em duas colunas (Segundo e Terceiro ano)
+  	- Ajusta botões de estudo e flashcards para usar imagens da Yasmin
+  	- Fixa logo global no topo e ajusta sobreposição das bolhas
+  	- Padroniza visual escuro nos cards de matérias
+	- Back-end:
+  	- Corrige conexão com PostgreSQL (instala psycopg2 e configura .env)
+  	- Cria tabela progresso_flashcard localmente
+  	- Prepara ambiente para receber os dados de progresso
+
+Pipeline: P11 (Ajustes visuais) e P13 (Tratamento de erros) em andamento.
+
+	- Exclusão de páginas desnecessárias
+	- Atualizaçao provisória de estudo.js e flashcard.js
+
+25/11/2026 - Integração da Versão 2.0 da Home do HTML
+	- Update progresso.js
+
+26/11/2026 - Reestruturação do site de SPA para MPA. (#12)
+	- Reformulação do sistema e atualização visual com a adição de ícones e remoção de arquivos desnecessários.
+
+	- fix: resolve bugs de progresso, autofill e prepara layout de matérias
+
+	- Front-end:
+  	- Resolve sumiço da bolha no autofill (adiciona input-wrapper e autocomplete='off')
+  	- Consolida tela de matérias em duas colunas (Segundo e Terceiro ano)
+  	- Ajusta botões de estudo e flashcards para usar imagens da Yasmin
+  	- Fixa logo global no topo e ajusta sobreposição das bolhas
+  	- Padroniza visual escuro nos cards de matérias
+	- Back-end:
+  	- Corrige conexão com PostgreSQL (instala psycopg2 e configura .env)
+  	- Cria tabela progresso_flashcard localmente
+  	- Prepara ambiente para receber os dados de progresso
+
+Pipeline: P11 (Ajustes visuais) e P13 (Tratamento de erros) em andamento.
+
+	- Exclusão de páginas desnecessárias
+	- Atualizaçao provisória de estudo.js e flashcard.js
+	- Update progresso.js
+	- Integração da Versão 2.0 da Home do HTML
+	- Alteração da abordagem de criação do site de SPA para MPA:
+Adição de arquivos HTML, CSS, e JavaScript separados por página, imagens correspondentes e exclusão de arquivos de teste SPA.
+
