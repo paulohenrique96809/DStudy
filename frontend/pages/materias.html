@@ -60,11 +60,13 @@
             <h2 class="titulo-materia" id="titulo-materia-destaque">Escolha uma matéria</h2>
 
             <!-- materias.js deixa a classe 'ativo' só no GIF do nível da matéria em destaque -->
-            <div class="barra-progresso-container" id="barra-progresso">
+            <div class="barra-progresso-container" id="barra-progresso" role="progressbar" aria-label="Progresso na matéria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <img src="../assets/img/evolucao01.gif" alt="Progresso" class="gif-progresso ativo" data-nivel="1">
                 <img src="../assets/img/evolucao02.gif" alt="Progresso" class="gif-progresso" data-nivel="2">
                 <img src="../assets/img/evolucao03.gif" alt="Progresso" class="gif-progresso" data-nivel="3">
                 <img src="../assets/img/evolucao04.gif" alt="Progresso" class="gif-progresso" data-nivel="4">
+                <!-- materias.js preenche com o percentual da matéria em destaque -->
+                <p class="percentual-barra" id="percentual-barra" aria-hidden="true">0%</p>
             </div>
         </section>
 

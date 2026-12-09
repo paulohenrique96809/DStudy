@@ -121,14 +121,6 @@ body {
     color: #FFF8F0;
 }
 
-/* ---------- Seta para baixo ---------- */
-.seta-baixo {
-    display: block;
-    width: calc(110 * var(--u));
-    height: calc(126 * var(--u));
-    margin: calc(70 * var(--u)) 0 calc(70 * var(--u));
-}
-
 /* ---------- Logotipos (2x2) ----------
    Os PNGs são quadrados, com a arte ocupando de 12,5% a 75% da altura:
    a caixa 8:5 mostra só essa faixa (object-position 33,3%). */

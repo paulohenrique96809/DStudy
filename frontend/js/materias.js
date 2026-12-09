@@ -91,6 +91,12 @@ export class Materias {
         document.querySelectorAll('#barra-progresso .gif-progresso').forEach(img => {
             img.classList.toggle('ativo', Number(img.dataset.nivel) === nivel);
         });
+
+        // Porcentagem escrita na barra (o valor vem pronto da API)
+        const pct = Math.max(0, Math.min(100, Math.round(p.percentual || 0)));
+        const rotulo = document.getElementById('percentual-barra');
+        if (rotulo) rotulo.textContent = `${pct}%`;
+        document.getElementById('barra-progresso')?.setAttribute('aria-valuenow', String(pct));
     }
 
     mostrarErro(mensagem) {

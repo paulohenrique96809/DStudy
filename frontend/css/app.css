@@ -83,6 +83,21 @@
 #btn-logout:hover  { filter: brightness(1.1); }
 #btn-logout:active { transform: translateY(4px); }
 
+/* Porcentagem escrita logo abaixo da barra de progresso (não desloca o resto da página) */
+.percentual-barra {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin: calc(10 * var(--u)) 0 0;
+    text-align: center;
+    font-family: 'PearSoda', monospace;
+    font-size: calc(44 * var(--u));
+    line-height: 1;
+    color: #FFD971;
+    text-shadow: 0 calc(3 * var(--u)) 0 #0d081c;
+}
+
 .estado-msg {
     margin: 0;
     padding: calc(20 * var(--u)) 0;
@@ -273,4 +288,20 @@
 .aviso-flutuante.visivel {
     opacity: 1;
     transform: translate(-50%, 0);
+}
+
+/* Variação da seta de bolhas apontando para BAIXO (decorativa, ex.: página Sobre).
+   Mesmas bolhas da seta de voltar, em uma caixa 190x310: a ponta fica embaixo. */
+.seta-bolhas.baixo {
+    --k: 0.7;
+    width: calc(190 * var(--k) * var(--u));
+    height: calc(310 * var(--k) * var(--u));
+    margin: calc(40 * var(--u)) auto;
+    pointer-events: none;
+}
+
+/* sem o "puxão" do hover: não é um botão */
+.seta-bolhas.baixo:hover img {
+    left: calc(var(--x) * var(--k) * var(--u));
+    width: calc(var(--s) * var(--k) * var(--u));
 }
