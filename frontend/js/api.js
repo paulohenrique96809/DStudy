@@ -1,6 +1,6 @@
 // frontend/js/api.js
 
-const API_BASE_URL = 'http://127.0.0.1:5000';
+const API_BASE_URL = 'https://dstudy-y7iq.onrender.com';
 let MODO_SIMULACAO = false;  // ⭐ Começa em modo REAL
 
 const TIMEOUT_MS = 10000;
