@@ -1,7 +1,6 @@
 // frontend/js/components/flashcard.js
 
 import { setVisivel } from '../ui.js';
-
 /**
  * FLASHCARD - Componente visual (design da Yasmin, página flashcards.html)
  *
@@ -191,7 +190,7 @@ export class FlashcardComponent {
     }
 
     _normalizar(texto) {
-        return String(texto || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        return String(texto || '').replace(/\\s+/g, ' ').trim().toLowerCase();
     }
 
     /**
@@ -225,7 +224,6 @@ export class FlashcardComponent {
         this._mostrarFeedback(mensagem, acertou ? 'acerto' : 'erro');
 
         this._mostrarDica('avancar');
-
         const btnProxima = this._btnProxima;
         btnProxima.classList.add('visivel');
         btnProxima.scrollIntoView({ block: 'nearest', behavior: 'smooth' });

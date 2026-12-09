@@ -59,6 +59,15 @@
 /* Botão de apoio (ir para cadastro / ir para login): usa o .btn da página + imagem roxa */
 .btn-roxo { background-image: url('../assets/img/botaoroxo.png'); }
 .btn-secundario { margin-top: calc(20 * var(--u)); }
+.trocar-tela {
+    margin: calc(20 * var(--u)) 0 0;
+    text-align: center;
+    font-family: 'PearSoda', monospace;
+    font-size: calc(28 * var(--u));
+    color: #FFF8F0;
+}
+.trocar-tela a { color: #FF4D94; text-decoration: none; }
+.trocar-tela a:hover { text-decoration: underline; }
 
 /* ---------- Matérias ---------- */
 #btn-logout {

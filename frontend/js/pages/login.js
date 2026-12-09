@@ -1,6 +1,6 @@
 // frontend/js/pages/login.js
 import { post } from '../api.js';
-import { auth } from '../auth.js';
+import { auth, redirecionarSeLogado } from '../auth.js';
 import { ligarLogo, mostrar, esconder } from '../ui.js';
 
 function iniciar() {
@@ -39,4 +39,4 @@ function iniciar() {
     });
 }
 
-iniciar();
+if (redirecionarSeLogado()) iniciar();

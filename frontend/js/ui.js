@@ -62,4 +62,5 @@ export function avisar(texto = 'Em desenvolvimento', duracaoMs = 2200) {
 
     clearTimeout(timerAviso);
     timerAviso = setTimeout(() => el.classList.remove('visivel'), duracaoMs);
+
 }
